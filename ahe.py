@@ -4,7 +4,6 @@ from histogram import calculate_histogram
 from cdf import calculate_transformation_table
 from median_filter import apply_median_filter
 
-
 def run_ahe(
     image: np.ndarray,
     block_size: int = 64,
