@@ -5,36 +5,6 @@ from cdf import calculate_transformation_table
 from median_filter import apply_median_filter
 
 
-def apply_intensity_transformation(
-    region: np.ndarray, transformation_table: np.ndarray
-) -> np.ndarray:
-    """Map pixel intensities in a region using the transformation lookup table."""
-    return transformation_table[region]
-
-
-def assemble_image(
-    regions: list[np.ndarray],
-    image_shape: tuple[int, int],
-    block_size: int = 64,
-) -> np.ndarray:
-    """Reassemble transformed regions back into a full image."""
-    height, width = image_shape
-    enhanced_image = np.zeros((height, width), dtype=np.uint8)
-
-    idx = 0
-    for row in range(0, height, block_size):
-        for col in range(0, width, block_size):
-            if idx >= len(regions):
-                break
-
-            region = regions[idx]
-            r_h, r_w = region.shape
-            enhanced_image[row : row + r_h, col : col + r_w] = region
-            idx += 1
-
-    return enhanced_image
-
-
 def run_ahe(
     image: np.ndarray,
     block_size: int = 64,
