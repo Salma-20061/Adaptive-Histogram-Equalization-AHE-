@@ -1,17 +1,39 @@
 import numpy as np
 
-
 def calculate_cdf(histogram: np.ndarray) -> np.ndarray:
-    """Compute the Cumulative Distribution Function (CDF) from a histogram."""
     return np.cumsum(histogram)
 
 
-# Alias kept for backward compatibility
-calculateCdf = calculate_cdf
+def clip_histogram(histogram: np.ndarray, clip_limit: float = 3.0) -> np.ndarray:
+    hist = histogram.astype(np.int64).copy()
+    total_pixels = hist.sum()
+    if total_pixels == 0:
+        return hist
+
+    limit = max(1, int(round(clip_limit * (total_pixels / 256.0))))
+
+    excess = np.maximum(hist - limit, 0).sum()
+    if excess == 0:
+        return hist
+
+    hist = np.minimum(hist, limit)
+    redistribute = excess // 256
+    remainder = excess % 256
+
+    hist += redistribute
+    if remainder > 0:
+        step = max(1, 256 // remainder)
+        hist[: remainder * step : step] += 1
+
+    return hist
 
 
-def calculate_transformation_table(histogram: np.ndarray) -> np.ndarray:
-    """Build a 256-entry uint8 lookup table from the histogram CDF."""
+def calculate_transformation_table(
+    histogram: np.ndarray, clip_limit: float | None = 3.0
+) -> np.ndarray:
+    if clip_limit is not None:
+        histogram = clip_histogram(histogram, clip_limit=clip_limit)
+
     cdf = calculate_cdf(histogram)
 
     nonzero = cdf[cdf > 0]
