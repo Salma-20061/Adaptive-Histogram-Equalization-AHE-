@@ -2,6 +2,17 @@
 
 A desktop app that enhances the local contrast of images using **Contrast Limited Adaptive Histogram Equalization**, with optional median-filter denoising. The CLAHE algorithm is implemented from scratch with NumPy, and the GUI is built with Tkinter.
 
+## 📋 Table of Contents
+
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Tests](#tests)
+- [Project Structure](#project-structure)
+- [Limitations](#limitations)
+
 ## Features
 
 - Load PNG, JPG, JPEG and BMP images (converted to grayscale)
@@ -37,8 +48,8 @@ sudo apt install python3-tk python3-pil.imagetk
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone [https://github.com/habibasaidabdo-cyber/Adaptive-Histogram-Equalization-AHE-.git](https://github.com/habibasaidabdo-cyber/Adaptive-Histogram-Equalization-AHE-.git)
+cd Adaptive-Histogram-Equalization-AHE-/ahe_project
 pip install numpy pillow matplotlib
 ```
 
@@ -84,6 +95,21 @@ python main.py --test
 This runs basic checks on tiling, histograms, CDF calculation and output shape and type.
 
 ## Project Structure
+
+```text
+Adaptive-Histogram-Equalization-AHE-/
+├── README.md
+└── ahe_project/
+    ├── ahe.py             # CLAHE pipeline and interpolation
+    ├── cdf.py             # Clipping, CDF and lookup tables
+    ├── gui.py             # Tkinter interface
+    ├── histogram.py       # Histogram calculation
+    ├── image_utils.py     # Image loading and grayscale conversion
+    ├── main.py            # Entry point and self-tests
+    ├── median_filter.py   # Median filter
+    ├── regions.py         # Splits the image into blocks
+    └── visualization.py   # Histogram plots
+```
 
 | File               | Purpose |
 |--------------------|---------|
