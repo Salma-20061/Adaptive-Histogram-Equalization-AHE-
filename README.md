@@ -48,7 +48,7 @@ sudo apt install python3-tk python3-pil.imagetk
 ## Installation
 
 ```bash
-git clone [https://github.com/habibasaidabdo-cyber/Adaptive-Histogram-Equalization-AHE-.git](https://github.com/habibasaidabdo-cyber/Adaptive-Histogram-Equalization-AHE-.git)
+git clone [https://github.com/Salma-20061/Adaptive-Histogram-Equalization-AHE-.git](https://github.com/Salma-20061/Adaptive-Histogram-Equalization-AHE-.git)
 cd Adaptive-Histogram-Equalization-AHE-/ahe_project
 pip install numpy pillow matplotlib
 ```
